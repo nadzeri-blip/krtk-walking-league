@@ -1,348 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KRTK Walking League</title>
-
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KRTK Walking League</title>
 <style>
-body{
-    font-family:Arial,Helvetica,sans-serif;
-    background:#f5f7fa;
-    margin:0;
-    padding:20px;
-}
-
-.container{
-    max-width:1200px;
-    margin:auto;
-}
-
-header{
-    background:#0b7a2a;
-    color:white;
-    padding:20px;
-    border-radius:10px;
-    text-align:center;
-    margin-bottom:20px;
-}
-
-.card{
-    background:white;
-    padding:20px;
-    border-radius:10px;
-    box-shadow:0 2px 10px rgba(0,0,0,.1);
-    margin-bottom:20px;
-}
-
-h2{
-    margin-top:0;
-}
-
-select,button{
-    padding:10px;
-    margin:5px;
-    border-radius:6px;
-    border:1px solid #ccc;
-}
-
-button{
-    background:#0b7a2a;
-    color:white;
-    cursor:pointer;
-    border:none;
-}
-
-button:hover{
-    opacity:.9;
-}
-
-.reset{
-    background:#c62828;
-}
-
-table{
-    width:100%;
-    border-collapse:collapse;
-}
-
-th{
-    background:#0b7a2a;
-    color:white;
-    padding:10px;
-}
-
-td{
-    padding:10px;
-    border-bottom:1px solid #ddd;
-    text-align:center;
-}
-
-.rank1{
-    background:#fff8dc;
-    font-weight:bold;
-}
-
-.matches{
-    max-height:300px;
-    overflow-y:auto;
-}
-
-.match-item{
-    padding:8px;
-    border-bottom:1px solid #eee;
-}
-
-@media(max-width:768px){
-    select,button{
-        width:100%;
-        margin-bottom:10px;
-    }
-
-    table{
-        font-size:12px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-<header>
-<h1>🏆 KRTK Walking League</h1>
-<p>10 Players Match Play League</p>
-<p>Win = 2 pts | Half = 1 pt | Loss = 0 pts</p>
-</header>
-
-<div class="card">
-<h2>Enter Match Result</h2>
-
-<select id="playerA"></select>
-
-<select id="playerB"></select>
-
-<select id="result">
-<option value="A">Player A Wins</option>
-<option value="B">Player B Wins</option>
-<option value="H">Match Halved</option>
-</select>
-
-<button onclick="addMatch()">Add Result</button>
-</div>
-
-<div class="card">
-<h2>League Table</h2>
-
-<table>
-<thead>
-<tr>
-<th>Pos</th>
-<th>Player</th>
-<th>P</th>
-<th>W</th>
-<th>H</th>
-<th>L</th>
-<th>Pts</th>
-</tr>
-</thead>
-
-<tbody id="leagueTable"></tbody>
-
-</table>
-</div>
-
-<div class="card">
-<h2>Recorded Matches</h2>
-<div id="matches" class="matches"></div>
-</div>
-
-<div class="card">
-<button class="reset" onclick="resetLeague()">
-Reset Tournament
-</button>
-</div>
-
-</div>
-
+:root{font-family:Arial,Helvetica,sans-serif;color:#17352a;background:#f1f5f1}*{box-sizing:border-box}body{margin:0}.wrap{max-width:1050px;margin:auto;padding:18px}header{background:linear-gradient(125deg,#075c35,#13945a);color:white;padding:30px 20px;text-align:center;border-radius:16px;margin-bottom:18px}h1{margin:0 0 8px}h2{margin:0 0 15px;font-size:1.2rem}.card{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px #17352a12}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.field{flex:1 1 170px}label{display:block;font-size:.88rem;font-weight:bold;margin-bottom:5px}input,select,button{font:inherit;border-radius:8px;padding:11px;border:1px solid #c9d7ce;max-width:100%}input,select{width:100%;background:white}button{background:#087c48;color:white;border:0;cursor:pointer;font-weight:bold}button:hover{filter:brightness(.93)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f2b63b;outline-offset:2px}.danger{background:#ba3030}.secondary{background:#476b59}.small{font-size:.82rem;padding:7px 10px}.muted{color:#63736b;font-size:.9rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}.stat{background:white;padding:15px;border-radius:12px;text-align:center}.stat strong{display:block;font-size:1.5rem;color:#087c48}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}th{background:#087c48;color:white}th,td{padding:11px 8px;text-align:center;border-bottom:1px solid #e5eee8}td:nth-child(2),th:nth-child(2){text-align:left}tr.leader{background:#fff7d9}tr:hover td{background:#f6faf6}.match{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e5eee8}.match:last-child{border-bottom:0}.match-info{min-width:0}.badge{font-size:.75rem;border-radius:6px;padding:3px 7px;background:#e4f4e9;color:#075c35}.round{margin-top:18px;border-top:1px solid #e5eee8;padding-top:12px}.fixture{padding:8px 0;border-bottom:1px solid #edf2ee;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.message{margin-top:10px;min-height:1.3em;color:#ba3030}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}@media(max-width:600px){.wrap{padding:10px}.card{padding:15px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:1.2rem}.match{align-items:flex-start}.match-info{font-size:.9rem}}
+</style></head><body><div class="wrap"><header><h1>🏌️ KRTK Walking League</h1><div>Golf Match Play • Round Robin</div><p>Win = 2 points · Halved = 1 point · Loss = 0 points</p></header>
+<div class="stats"><div class="stat"><strong id="countPlayers">10</strong>Players</div><div class="stat"><strong id="countPlayed">0</strong>Played</div><div class="stat"><strong id="countRemaining">45</strong>Remaining</div></div>
+<section class="card"><h2>Manage Players</h2><form id="addPlayerForm" class="row"><div class="field"><label for="newPlayer">New golfer's name</label><input id="newPlayer" required maxlength="50" placeholder="Enter player name"></div><button type="submit">+ Add Player</button></form><div id="playerMessage" class="message" role="status"></div><p class="muted">Adding or removing players automatically updates the fixtures and standings. A player with recorded matches cannot be removed until those results are deleted.</p><div id="playerList"></div></section>
+<section class="card"><h2>Enter Match Result</h2><form id="resultForm" class="row"><div class="field"><label for="playerA">Player A</label><select id="playerA"></select></div><div class="field"><label for="playerB">Player B</label><select id="playerB"></select></div><div class="field"><label for="result">Result</label><select id="result"><option value="A">Player A wins</option><option value="B">Player B wins</option><option value="H">Match halved</option></select></div><button type="submit">Save Result</button></form><div id="resultMessage" class="message" role="status"></div><p class="muted">Each pair plays once. To correct a result, delete its recorded entry and enter it again.</p></section>
+<section class="card"><h2>League Standings</h2><div class="scroll"><table><thead><tr><th>Pos</th><th>Player</th><th>P</th><th>W</th><th>H</th><th>L</th><th>Pts</th></tr></thead><tbody id="standings"></tbody></table></div><p class="muted">Ranking: points, then wins, then alphabetical order. P = Played, W = Won, H = Halved, L = Lost.</p></section>
+<section class="card"><h2>Recorded Results</h2><div id="recorded"></div></section>
+<section class="card"><h2>Round-Robin Fixtures</h2><p class="muted" id="fixtureInfo"></p><div id="fixtures"></div></section>
+<section class="card"><h2>Data Management</h2><div class="actions"><button type="button" id="exportBtn" class="secondary">Export Backup (JSON)</button><button type="button" id="importBtn" class="secondary">Import Backup</button><button type="button" id="resetBtn" class="danger">Reset Results</button></div><input type="file" id="importFile" accept=".json,application/json" hidden><p class="muted">Saved in this browser only. Export a backup to transfer data to another device. GitHub Pages does not synchronize results between golfers.</p></section></div>
 <script>
-
-const players = [
-"Pokpin",
-"Nadzeri",
-"Che Senun",
-"Poklah",
-"Asraf",
-"Maha",
-"Azrul",
-"Dz",
-"Prez",
-"Pablo",
-"Ayib",
-"Ijam",
-"Bos Ashaari",
-"Aboh"
-];
-
-let matches = JSON.parse(
-localStorage.getItem("krtk_matches")
-) || [];
-
-const playerA = document.getElementById('playerA');
-const playerB = document.getElementById('playerB');
-
-players.forEach(p=>{
-    playerA.innerHTML += `<option>${p}</option>`;
-    playerB.innerHTML += `<option>${p}</option>`;
-});
-
-playerB.selectedIndex = 1;
-
-function saveData(){
-    localStorage.setItem(
-        "krtk_matches",
-        JSON.stringify(matches)
-    );
-}
-
-function addMatch(){
-
-    const a = playerA.value;
-    const b = playerB.value;
-    const result = document.getElementById('result').value;
-
-    if(a===b){
-        alert("Players cannot be the same");
-        return;
-    }
-
-    matches.push({
-        a,b,result
-    });
-
-    saveData();
-    render();
-}
-
-function calculateTable(){
-
-    let stats = {};
-
-    players.forEach(p=>{
-        stats[p]={
-            player:p,
-            played:0,
-            won:0,
-            half:0,
-            lost:0,
-            points:0
-        };
-    });
-
-    matches.forEach(m=>{
-
-        stats[m.a].played++;
-        stats[m.b].played++;
-
-        if(m.result==="A"){
-
-            stats[m.a].won++;
-            stats[m.b].lost++;
-
-            stats[m.a].points +=2;
-
-        }else if(m.result==="B"){
-
-            stats[m.b].won++;
-            stats[m.a].lost++;
-
-            stats[m.b].points +=2;
-
-        }else{
-
-            stats[m.a].half++;
-            stats[m.b].half++;
-
-            stats[m.a].points++;
-            stats[m.b].points++;
-
-        }
-
-    });
-
-    return Object.values(stats)
-    .sort((x,y)=>
-        y.points-x.points ||
-        y.won-x.won
-    );
-}
-
-function render(){
-
-    const table = calculateTable();
-
-    const tbody =
-    document.getElementById('leagueTable');
-
-    tbody.innerHTML='';
-
-    table.forEach((p,index)=>{
-
-        tbody.innerHTML += `
-        <tr class="${index===0?'rank1':''}">
-        <td>${index+1}</td>
-        <td>${p.player}</td>
-        <td>${p.played}</td>
-        <td>${p.won}</td>
-        <td>${p.half}</td>
-        <td>${p.lost}</td>
-        <td><strong>${p.points}</strong></td>
-        </tr>
-        `;
-    });
-
-    const list =
-    document.getElementById('matches');
-
-    list.innerHTML='';
-
-    matches.slice().reverse().forEach(m=>{
-
-        let text='';
-
-        if(m.result==='A'){
-            text=`${m.a} defeated ${m.b}`;
-        }
-        else if(m.result==='B'){
-            text=`${m.b} defeated ${m.a}`;
-        }
-        else{
-            text=`${m.a} halved with ${m.b}`;
-        }
-
-        list.innerHTML +=
-        `<div class="match-item">${text}</div>`;
-    });
-
-}
-
-function resetLeague(){
-
-    if(confirm(
-    "Reset all league results?"
-    )){
-        matches=[];
-        localStorage.removeItem(
-        "krtk_matches"
-        );
-        render();
-    }
-}
-
+(()=>{'use strict';
+const KEY='krtk_league_v2';const OLD='krtk_matches';const DEFAULT=['Pok Pin','Pok Lah','Ayib','MNO','Asraf','Maha','Roiiii','Dz','Che Senun','Aboh'];
+const $=id=>document.getElementById(id);const clean=s=>String(s).trim().replace(/\s+/g,' ');const pair=(a,b)=>[a,b].sort((x,y)=>x.localeCompare(y)).join('\u0000');
+let state={players:[...DEFAULT],matches:[]};
+function valid(s){return s&&Array.isArray(s.players)&&Array.isArray(s.matches)&&s.players.length>=2&&s.players.every(x=>typeof x==='string'&&x.trim()&&x.length<=50)&&new Set(s.players.map(x=>x.toLowerCase())).size===s.players.length&&s.matches.every(m=>m&&s.players.includes(m.a)&&s.players.includes(m.b)&&m.a!==m.b&&['A','B','H'].includes(m.result))&&new Set(s.matches.map(m=>pair(m.a,m.b))).size===s.matches.length;}
+try{let saved=JSON.parse(localStorage.getItem(KEY));if(valid(saved))state=saved;else{let old=JSON.parse(localStorage.getItem(OLD)||'[]');if(Array.isArray(old)){let seen=new Set();state.matches=old.filter(m=>m&&DEFAULT.includes(m.a)&&DEFAULT.includes(m.b)&&m.a!==m.b&&['A','B','H'].includes(m.result)&&!seen.has(pair(m.a,m.b))&&seen.add(pair(m.a,m.b)));}}}catch(e){console.warn('Could not load saved league',e)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){alert('Browser storage unavailable. Export a backup before leaving this page.');return false}}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
+function button(text,cls,fn){let b=el('button',text,cls);b.type='button';b.addEventListener('click',fn);return b}
+function options(select,values){const previous=select.value;select.replaceChildren(...values.map(v=>{const o=el('option',v);o.value=v;return o}));if(values.includes(previous))select.value=previous}
+function fixtures(){let a=[...state.players];if(a.length%2)a.push(null);let rounds=[];for(let r=0;r<a.length-1;r++){let games=[];for(let i=0;i<a.length/2;i++){let x=a[i],y=a[a.length-1-i];if(x&&y)games.push([x,y]);}rounds.push(games);a=[a[0],a[a.length-1],...a.slice(1,-1)];}return rounds}
+function render(){const {players,matches}=state;const total=players.length*(players.length-1)/2;$('countPlayers').textContent=players.length;$('countPlayed').textContent=matches.length;$('countRemaining').textContent=total-matches.length;
+options($('playerA'),players);options($('playerB'),players);if($('playerA').value===$('playerB').value&&players.length>1)$('playerB').value=players.find(p=>p!==$('playerA').value);
+const pl=$('playerList');pl.replaceChildren();players.forEach(p=>{const row=el('div',undefined,'match');row.append(el('span',p),button('Remove','danger small',()=>{if(state.matches.some(m=>m.a===p||m.b===p)){$('playerMessage').textContent='Delete recorded matches involving '+p+' first.';return}if(state.players.length<=2){$('playerMessage').textContent='At least two players are required.';return}if(confirm('Remove '+p+' from the league?')){state.players=state.players.filter(x=>x!==p);$('playerMessage').textContent='';save();render()}}));pl.append(row)});
+const stats=new Map(players.map(p=>[p,{name:p,p:0,w:0,h:0,l:0,pts:0}]));matches.forEach(m=>{const a=stats.get(m.a),b=stats.get(m.b);a.p++;b.p++;if(m.result==='A'){a.w++;a.pts+=2;b.l++}else if(m.result==='B'){b.w++;b.pts+=2;a.l++}else{a.h++;b.h++;a.pts++;b.pts++}});
+const ranked=[...stats.values()].sort((a,b)=>b.pts-a.pts||b.w-a.w||a.name.localeCompare(b.name));const tbody=$('standings');tbody.replaceChildren();ranked.forEach((s,i)=>{let tr=el('tr');if(i===0&&s.pts>0)tr.className='leader';[i+1,s.name,s.p,s.w,s.h,s.l,s.pts].forEach(v=>tr.append(el('td',v)));tbody.append(tr)});
+const recorded=$('recorded');recorded.replaceChildren();if(!matches.length)recorded.append(el('p','No results recorded yet.','muted'));matches.forEach((m,i)=>{let row=el('div',undefined,'match'),info=el('div',undefined,'match-info');let outcome=m.result==='H'?'Halved':(m.result==='A'?m.a:m.b)+' won';info.append(el('strong',m.a+' vs '+m.b),el('div',outcome,'muted'));row.append(info,button('Delete','danger small',()=>{if(confirm('Delete result: '+m.a+' vs '+m.b+'?')){state.matches.splice(i,1);save();render()}}));recorded.append(row)});
+const f=$('fixtures');f.replaceChildren();$('fixtureInfo').textContent=total+' matches total · '+(players.length-1)+' matches per player · '+fixtures().length+' rounds';const played=new Set(matches.map(m=>pair(m.a,m.b)));fixtures().forEach((round,i)=>{let section=el('div',undefined,'round');section.append(el('h3','Round '+(i+1)));round.forEach(([a,b])=>{let row=el('div',undefined,'fixture');row.append(el('span',a+' vs '+b),el('span',played.has(pair(a,b))?'✓ Played':'Pending',played.has(pair(a,b))?'badge':'muted'));section.append(row)});f.append(section)})}
+$('addPlayerForm').addEventListener('submit',e=>{e.preventDefault();let name=clean($('newPlayer').value),msg=$('playerMessage');if(!name||name.length>50){msg.textContent='Enter a name up to 50 characters.';return}if(state.players.some(p=>p.toLowerCase()===name.toLowerCase())){msg.textContent='This golfer is already registered.';return}state.players.push(name);$('newPlayer').value='';msg.textContent='';save();render()});
+$('resultForm').addEventListener('submit',e=>{e.preventDefault();let a=$('playerA').value,b=$('playerB').value,result=$('result').value,msg=$('resultMessage');if(a===b){msg.textContent='Choose two different golfers.';return}if(state.matches.some(m=>pair(m.a,m.b)===pair(a,b))){msg.textContent='This pairing already has a result. Delete it first to correct it.';return}state.matches.push({a,b,result});msg.textContent='';save();render()});
+$('resetBtn').addEventListener('click',()=>{if(confirm('Delete ALL match results? Players will remain registered.')){state.matches=[];save();render()}});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='krtk-league-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('importBtn').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{let data=JSON.parse(await file.text());if(!valid(data))throw Error('Invalid backup or duplicate fixtures');if(confirm('Replace current players and results with this backup?')){state=data;save();render()}}catch(err){alert('Cannot import: '+err.message)}finally{e.target.value=''}});
 render();
-
-</script>
-
-</body>
-</html>
+})();
+</script></body></html>
